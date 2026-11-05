@@ -4,8 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Mobile nav toggle
     navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navLinks.classList.toggle('active');
+        const isOpen = navLinks.classList.toggle('active');
+        navToggle.classList.toggle('active', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close mobile nav when a link is clicked
@@ -13,16 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', () => {
             navToggle.classList.remove('active');
             navLinks.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
         });
     });
 
     // Navbar background on scroll
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(10, 10, 10, 0.95)';
-        } else {
-            navbar.style.background = 'rgba(10, 10, 10, 0.85)';
-        }
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
     });
 });
