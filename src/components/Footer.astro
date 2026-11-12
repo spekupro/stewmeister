@@ -1,0 +1,25 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <span>© {year} Stewmeister OÜ · Estonia</span>
+    <span>GitHub · LinkedIn</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 26px 0 60px;
+  }
+
+  .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--soft);
+  }
+</style>

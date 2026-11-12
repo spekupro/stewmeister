@@ -1,0 +1,43 @@
+---
+import '../styles/themes.css';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import { DEFAULT_THEME_ID, THEMES, THEME_STORAGE_KEY } from '../data/themes';
+import type { BaseLayoutProps } from '../interfaces/base-layout-props';
+
+type Props = BaseLayoutProps;
+
+const { title, description } = Astro.props;
+const themeIds = THEMES.map((theme) => theme.id);
+const storageKey = THEME_STORAGE_KEY;
+---
+
+<!doctype html>
+<html lang="en" data-theme={DEFAULT_THEME_ID}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <script is:inline define:vars={{ themeIds, storageKey }}>
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved && themeIds.includes(saved)) document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

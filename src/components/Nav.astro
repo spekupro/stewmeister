@@ -1,0 +1,83 @@
+---
+import ThemeMenu from './ThemeMenu.astro';
+
+const links = [
+  { href: '/#systems', label: 'Systems' },
+  { href: '/#reel', label: 'Reel' },
+  { href: '/#work', label: 'Work' },
+];
+---
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/">stewmeister<i>.</i></a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map((link) => (
+            <li class="link">
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+        <li><ThemeMenu /></li>
+        <li><a class="btn" href="/#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--edge);
+  }
+
+  .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+  }
+
+  .logo i {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  ul {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .link a:hover {
+    color: var(--accent);
+  }
+
+  .btn {
+    padding: 9px 16px;
+  }
+
+  @media (max-width: 880px) {
+    ul {
+      gap: 12px;
+    }
+
+    .link {
+      display: none;
+    }
+  }
+</style>
