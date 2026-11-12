@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Media from './Media.astro';
+import Stats from './Stats.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="section work" id="work">
+  <div class="wrap">
+    <div class="kick">Selected work</div>
+    <h2 class="title">Recent projects.</h2>
+    {
+      projects.map((project) => (
+        <article class="case">
+          <div class="shot">
+            <Media kind={project.data.media} />
+          </div>
+          <div>
+            <div class="kick">Case study · {project.data.year}</div>
+            <h3>{project.data.title}</h3>
+            <p>{project.data.summary}</p>
+            <div class="tags">
+              {project.data.tags.map((tag) => (
+                <span>{tag}</span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+    <Stats />
+  </div>
+</section>
+
+<style>
+  .work {
+    padding-bottom: 0;
+  }
+
+  .title {
+    margin-bottom: 56px;
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+
+  .case:nth-of-type(even) {
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  .case:nth-of-type(even) .shot {
+    order: 2;
+  }
+
+  h3 {
+    font-size: 34px;
+    margin: 12px 0;
+  }
+
+  @media (max-width: 880px) {
+    .case,
+    .case:nth-of-type(even) {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .case:nth-of-type(even) .shot {
+      order: 0;
+    }
+  }
+</style>

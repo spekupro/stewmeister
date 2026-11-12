@@ -1,0 +1,5 @@
+[
+  { "id": "clip-one", "title": "Clip one", "kind": "Walkthrough", "duration": "0:48", "order": 1 },
+  { "id": "clip-two", "title": "Clip two", "kind": "Demo", "duration": "1:10", "order": 2 },
+  { "id": "clip-three", "title": "Clip three", "kind": "Walkthrough", "duration": "0:36", "order": 3 }
+]

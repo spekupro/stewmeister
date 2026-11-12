@@ -1,0 +1,155 @@
+---
+const jobs = [
+  { time: '02:00', ok: true, name: 'sync-invoices' },
+  { time: '02:05', ok: true, name: 'fx-rates' },
+  { time: '02:10', ok: false, name: 'bank-import retry 1' },
+  { time: '02:11', ok: true, name: 'bank-import' },
+  { time: '06:00', ok: true, name: 'daily-report' },
+];
+---
+
+<section class="section" id="systems">
+  <div class="wrap">
+    <div class="kick">Systems I build</div>
+    <h2 class="title">Each tile shows the thing itself</h2>
+    <div class="grid">
+      <article class="tile wide">
+        <div class="kick">Internal tools</div>
+        <h3>Numbers you can act on</h3>
+        <p>Dashboards that replace spreadsheets.</p>
+        <div class="big">€ 48 210<small>▲ 12.4%</small></div>
+        <svg class="spark" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+          <path class="area" d="M0 56 L40 50 L80 53 L120 38 L160 42 L200 27 L240 31 L280 16 L320 22 L360 9 L400 13 V70 H0Z"></path>
+          <path class="line" d="M0 56 L40 50 L80 53 L120 38 L160 42 L200 27 L240 31 L280 16 L320 22 L360 9 L400 13"></path>
+          <circle class="dot" cx="360" cy="9" r="5"></circle>
+        </svg>
+      </article>
+      <article class="tile narrow">
+        <div class="kick">Automation</div>
+        <h3>Jobs that just run</h3>
+        <ul class="log">
+          {
+            jobs.map((job) => (
+              <li>
+                {job.time} <span class={job.ok ? 'ok' : 'retry'}>{job.ok ? '✓' : '↻'}</span> {job.name}
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+      <article class="tile narrow">
+        <div class="kick">APIs &amp; backends</div>
+        <h3>Typed, documented, boring</h3>
+        <p>Services that are easy to operate and extend.</p>
+        <div class="tags"><span>GET /orders</span><span>POST /payouts</span><span>200 · 41ms</span></div>
+      </article>
+      <article class="tile wide">
+        <div class="kick">Integrations</div>
+        <h3>Third-party systems, wired reliably</h3>
+        <p>Retries, idempotency and reconciliation included.</p>
+        <div class="tags">
+          <span>payments</span><span>banking</span><span>accounting</span><span>shipping</span><span>webhooks</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+  }
+
+  .tile {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 18px;
+    padding: 26px;
+    overflow: hidden;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .tile:hover {
+    border-color: var(--hover-edge);
+    transform: translateY(-2px);
+  }
+
+  .wide {
+    grid-column: span 7;
+  }
+
+  .narrow {
+    grid-column: span 5;
+  }
+
+  h3 {
+    font-size: 22px;
+    margin: 10px 0 8px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  .big {
+    font-family: var(--font-display);
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-top: 6px;
+  }
+
+  .big small {
+    font-size: 15px;
+    color: var(--accent);
+    margin-left: 8px;
+  }
+
+  .spark {
+    width: 100%;
+    height: 70px;
+    margin-top: 10px;
+  }
+
+  .area {
+    fill: color-mix(in srgb, var(--second) 18%, transparent);
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--second);
+    stroke-width: 2.5;
+  }
+
+  .dot {
+    fill: var(--accent);
+  }
+
+  .log {
+    font:
+      12.5px/1.95 ui-monospace,
+      Menlo,
+      monospace;
+    color: var(--soft);
+    margin-top: 10px;
+  }
+
+  .ok {
+    color: var(--second);
+  }
+
+  .retry {
+    color: var(--accent);
+  }
+
+  @media (max-width: 880px) {
+    .wide,
+    .narrow {
+      grid-column: span 12;
+    }
+  }
+</style>

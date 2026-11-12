@@ -1,0 +1,122 @@
+---
+import Media from './Media.astro';
+---
+
+<section class="hero">
+  <div class="backdrop"></div>
+  <div class="wrap">
+    <div>
+      <div class="kick">● Freelance software engineer</div>
+      <h1>Systems,<br /><em>built to</em> last.</h1>
+      <p>Backends, integrations and internal tools for teams that need them to keep working. Placeholder intro copy.</p>
+      <div class="btns">
+        <a class="btn" href="#contact">Start a project</a>
+        <a class="btn btn-line" href="#reel">Watch the reel</a>
+      </div>
+    </div>
+    <a class="now" href="#reel">
+      <Media kind="video" />
+      <div class="cap"><b>Showreel 2026</b><span>1:42</span></div>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 80% at 74% 30%, var(--glow-a), transparent 70%),
+      radial-gradient(45% 60% at 12% 90%, var(--glow-b), transparent 70%),
+      radial-gradient(22% 30% at 92% 88%, var(--glow-c), transparent 70%),
+      var(--bg);
+    background-size: 140% 140%;
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg) 2%, transparent 60%);
+  }
+
+  @keyframes drift {
+    to {
+      background-position: 100% 60%;
+    }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 48px;
+    align-items: end;
+    padding-top: 72px;
+    padding-bottom: 56px;
+  }
+
+  h1 {
+    font-size: clamp(44px, 8vw, 116px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    margin: 18px 0 26px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text);
+  }
+
+  p {
+    color: var(--hero-lead);
+    font-size: 18px;
+    max-width: 44ch;
+  }
+
+  .btns {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .now {
+    --media-bg: var(--band-media-bg);
+    background: color-mix(in srgb, var(--bg) 69%, transparent);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--edge);
+    border-radius: 18px;
+    padding: 12px;
+  }
+
+  .cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 6px 4px;
+    font-size: 13px;
+    color: var(--soft);
+  }
+
+  .cap b {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  @media (max-width: 880px) {
+    .wrap {
+      grid-template-columns: 1fr;
+      padding-top: 48px;
+    }
+  }
+</style>

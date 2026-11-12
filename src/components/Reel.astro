@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Media from './Media.astro';
+
+const clips = (await getCollection('clips')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="band" id="reel">
+  <div class="wrap">
+    <div class="kick">Short clips</div>
+    <h2 class="title">Scroll the reel →</h2>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Showreel clips">
+    {
+      clips.map((clip) => (
+        <article class="clip">
+          <Media kind="video" />
+          <div class="cap">
+            <h3>{clip.data.title}</h3>
+            <span>
+              {clip.data.kind} · {clip.data.duration}
+            </span>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .band {
+    background: var(--second);
+    color: var(--on-second);
+    padding: 88px 0 72px;
+  }
+
+  .kick {
+    color: var(--band-kick);
+  }
+
+  .title {
+    margin-bottom: 36px;
+  }
+
+  .strip {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 0 max(24px, calc((100vw - 1152px) / 2)) 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--on-second-soft) transparent;
+  }
+
+  .clip {
+    --media-ratio: 16 / 9;
+    --media-bg: var(--band-media-bg);
+    --media-glow: var(--band-media-glow);
+    --media-edge: var(--band-media-bg);
+    flex: 0 0 min(74vw, 760px);
+    scroll-snap-align: center;
+  }
+
+  .cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 14px;
+    gap: 16px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  .cap span {
+    color: var(--on-second-soft);
+    font-size: 14px;
+  }
+</style>

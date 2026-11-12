@@ -1,0 +1,49 @@
+---
+import { STATS } from '../data/stats';
+---
+
+<dl class="stats">
+  {
+    STATS.map((stat) => (
+      <div>
+        <dt>{stat.label}</dt>
+        <dd>{stat.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .stats {
+    border-block: 1px solid var(--edge);
+    padding: 44px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dd {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 46px;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  dt {
+    color: var(--soft);
+    font-size: 14px;
+  }
+
+  @media (max-width: 880px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
