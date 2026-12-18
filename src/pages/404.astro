@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found | Stewmeister OÜ" description="This page does not exist.">
+  <section class="wrap missing">
+    <div class="kick">Error 404</div>
+    <h1>Nothing lives here.</h1>
+    <p>The page you were looking for has moved or never existed.</p>
+    <a class="btn" href="/">Back to the home page</a>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  h1 {
+    font-size: clamp(40px, 7vw, 88px);
+    letter-spacing: -0.04em;
+    margin: 16px 0 18px;
+  }
+
+  p {
+    font-size: 18px;
+    margin-bottom: 28px;
+  }
+</style>
