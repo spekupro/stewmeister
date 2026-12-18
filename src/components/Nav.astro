@@ -8,24 +8,41 @@ const links = [
 ];
 ---
 
-<header class="nav">
+<header class="nav" data-nav>
   <div class="wrap">
     <a class="logo" href="/">stewmeister<i>.</i></a>
-    <nav aria-label="Main">
-      <ul>
-        {
-          links.map((link) => (
-            <li class="link">
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))
-        }
-        <li><ThemeMenu /></li>
-        <li><a class="btn" href="/#contact">Get in touch</a></li>
-      </ul>
-    </nav>
+    <div class="right">
+      <nav aria-label="Main">
+        <ul id="nav-links" class="links" data-nav-links>
+          {
+            links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+          <li class="mobile-cta"><a class="btn" href="/#contact">Get in touch</a></li>
+        </ul>
+      </nav>
+      <ThemeMenu />
+      <a class="btn desktop-cta" href="/#contact">Get in touch</a>
+      <button
+        type="button"
+        class="burger"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  import '../scripts/nav-menu';
+</script>
 
 <style>
   .nav {
@@ -57,13 +74,14 @@ const links = [
     font-style: normal;
   }
 
-  ul {
+  .right,
+  .links {
     display: flex;
     gap: 24px;
     align-items: center;
   }
 
-  .link a:hover {
+  .links a:not(.btn):hover {
     color: var(--accent);
   }
 
@@ -71,13 +89,94 @@ const links = [
     padding: 9px 16px;
   }
 
+  .mobile-cta,
+  .burger {
+    display: none;
+  }
+
+  .burger {
+    width: 40px;
+    height: 38px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .burger span {
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition:
+      transform 0.2s,
+      opacity 0.2s;
+  }
+
+  .burger[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .burger[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
   @media (max-width: 880px) {
-    ul {
-      gap: 12px;
+    .right {
+      gap: 10px;
     }
 
-    .link {
+    .desktop-cta {
       display: none;
+    }
+
+    .burger {
+      display: flex;
+    }
+
+    .links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 8px 24px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--edge);
+      font-size: 17px;
+    }
+
+    .links[data-open] {
+      display: flex;
+    }
+
+    .links a:not(.btn) {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--edge);
+    }
+
+    .mobile-cta {
+      display: block;
+      margin-top: 18px;
+    }
+
+    .mobile-cta .btn {
+      display: block;
+      text-align: center;
+      padding: 13px 16px;
     }
   }
 </style>
