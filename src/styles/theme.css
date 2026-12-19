@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f4ec;
+  --panel: #ffffff;
+  --edge: #e0d9c8;
+  --text: #14201a;
+  --soft: #5f6b63;
+  --second: #17573a;
+  --on-second: #ffffff;
+  --on-second-soft: #ffffffd0;
+  --accent: #ff7a2f;
+  --on-accent: #14201a;
+  --cta-btn-bg: #14201a;
+  --cta-btn-text: #f7f4ec;
+  --hero-lead: #5f6b63;
+  --glow-a: #17573a66;
+  --glow-b: #17573a33;
+  --glow-c: #ff7a2f77;
+  --media-bg: #17573a;
+  --media-glow: #ffffff33;
+  --media-edge: #17573a;
+  --band-media-bg: #0e3d28;
+  --band-media-glow: #ffffff22;
+  --band-kick: #f7f4ec;
+  --play-icon: #14201a;
+  --hover-edge: #17573a;
+}
